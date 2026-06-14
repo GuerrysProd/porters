@@ -1,0 +1,45 @@
+---
+/**
+ * Logo The PORTERS (wordmark réel, monochrome navy).
+ * variant="ink"  → navy (sur fond clair)
+ * variant="light"→ blanc/crème (sur fond nuit) via filtre CSS
+ */
+interface Props {
+  variant?: "ink" | "light";
+  class?: string;
+}
+const { variant = "ink", class: className = "" } = Astro.props;
+---
+<a
+  href="/"
+  class={`pt-logo ${variant} ${className}`}
+  aria-label="The PORTERS — accueil"
+>
+  <img
+    src="/brand/the-porters-logo.png"
+    width="2046"
+    height="634"
+    alt="The PORTERS"
+    decoding="async"
+    fetchpriority="high"
+  />
+</a>
+
+<style>
+  .pt-logo {
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+  }
+  .pt-logo img {
+    height: 2.35rem;
+    width: auto;
+    transition: opacity 0.2s var(--ease-out-soft);
+  }
+  .pt-logo:hover img { opacity: 0.82; }
+  /* Recolore le wordmark navy en crème pour les fonds sombres */
+  .pt-logo.light img {
+    filter: brightness(0) saturate(100%) invert(98%) sepia(6%)
+      saturate(420%) hue-rotate(312deg) brightness(104%) contrast(97%);
+  }
+</style>

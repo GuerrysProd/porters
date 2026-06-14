@@ -1,0 +1,58 @@
+---
+import { referral } from "../../data/site";
+import Button from "../Button.astro";
+import Icon from "../Icon.astro";
+---
+<section class="ref">
+  <div class="shell">
+    <div class="ref-card" data-reveal>
+      <div class="ref-glow" aria-hidden="true"></div>
+      <span class="ref-ic"><Icon name="gift" size={30} /></span>
+      <div class="ref-body">
+        <p class="eyebrow">Parrainage</p>
+        <h2>Parrainez, gagnez <span>{referral.amount}</span>.</h2>
+        <p class="ref-text">
+          Recommandez The PORTERS autour de vous et recevez {referral.amount}&nbsp;{referral.format}
+          {referral.condition}.
+        </p>
+      </div>
+      <Button href="/parrainage/" variant="primary" iconLeft="gift">Parrainer un proche</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ref { padding-block: clamp(2rem, 5vw, 4rem); }
+  .ref-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: var(--color-cream);
+    border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+    border-radius: var(--radius-2xl);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+  }
+  .ref-glow {
+    position: absolute; bottom: -8rem; right: -6rem;
+    width: 22rem; height: 22rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 65%);
+    pointer-events: none;
+  }
+  .ref-ic {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3.5rem; height: 3.5rem; border-radius: var(--radius-md);
+    background: var(--color-accent); color: var(--color-primary); flex: none;
+  }
+  .ref-body { position: relative; }
+  .ref-card h2 { font-size: var(--text-2xl); margin-top: 0.5rem; }
+  .ref-card h2 span { color: var(--color-accent-dark); }
+  .ref-text { margin-top: 0.7rem; color: var(--color-neutral-600); max-width: 38rem; }
+
+  @media (min-width: 860px) {
+    .ref-card { flex-direction: row; align-items: center; gap: 2rem; }
+    .ref-body { flex: 1; }
+  }
+</style>

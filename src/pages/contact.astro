@@ -1,0 +1,139 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { agencies, company, A_VALIDER } from "../data/site";
+const confirmed = agencies.filter((a) => a.confirmed);
+---
+<Layout
+  title="Contact — The PORTERS"
+  description="Parlez à un chargé d'affaires The PORTERS. Réponse et simulation personnalisée sous 24 h."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Parlons de votre projet."
+    lead="Un chargé d'affaires vous recontacte et vous établit une simulation personnalisée sous 24 h. Sans engagement."
+    crumbs={[{ label: "Contact" }]}
+  />
+
+  <section class="ct">
+    <div class="shell ct-grid">
+      <form class="ct-form" data-reveal aria-label="Formulaire de contact" novalidate>
+        <fieldset>
+          <legend>Je suis</legend>
+          <div class="ct-radios">
+            <label><input type="radio" name="profil" value="consultant" checked /> <span>Consultant</span></label>
+            <label><input type="radio" name="profil" value="entreprise" /> <span>Entreprise</span></label>
+          </div>
+        </fieldset>
+
+        <div class="ct-row">
+          <div class="ct-field">
+            <label for="ct-prenom">Prénom</label>
+            <input id="ct-prenom" name="prenom" type="text" autocomplete="given-name" required />
+          </div>
+          <div class="ct-field">
+            <label for="ct-nom">Nom</label>
+            <input id="ct-nom" name="nom" type="text" autocomplete="family-name" required />
+          </div>
+        </div>
+
+        <div class="ct-row">
+          <div class="ct-field">
+            <label for="ct-email">E-mail</label>
+            <input id="ct-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="ct-field">
+            <label for="ct-tel">Téléphone <span class="opt">(facultatif)</span></label>
+            <input id="ct-tel" name="tel" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="ct-field">
+          <label for="ct-msg">Votre message</label>
+          <textarea id="ct-msg" name="message" rows="4" placeholder="Votre activité, votre TJM, vos questions…"></textarea>
+        </div>
+
+        <label class="ct-consent">
+          <input type="checkbox" name="consent" required />
+          <span>J'accepte d'être recontacté(e) par The PORTERS. Mes données ne sont utilisées que pour cette demande.</span>
+        </label>
+
+        <button type="submit" class="ct-submit">
+          Recevoir ma simulation sous 24 h <Icon name="arrow" size={20} />
+        </button>
+        <p class="ct-micro"><Icon name="shield" size={16} /> Réponse sous 24 h ouvrables · Aucune donnée revendue.</p>
+        <p class="ct-note">Démo&nbsp;: ce formulaire n'est pas encore connecté à un service d'envoi {A_VALIDER}.</p>
+      </form>
+
+      <aside class="ct-aside" data-reveal style="--reveal-delay:120ms">
+        <div class="ct-card">
+          <h2>Nos agences</h2>
+          <ul>
+            {confirmed.map((a) => (
+              <li>
+                <Icon name="pin" size={18} />
+                <span><strong>{a.city}</strong><br />{a.address}, {a.zip}</span>
+              </li>
+            ))}
+          </ul>
+          <a href="/agences/" class="ct-all">Toutes les agences <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="ct-card ct-card-dark">
+          <Icon name="bolt" size={24} />
+          <p><strong>Pressé&nbsp;?</strong> Estimez votre salaire net immédiatement avec le simulateur.</p>
+          <a href="/simulez-vos-revenus/" class="ct-sim">Lancer le simulateur</a>
+        </div>
+        <p class="ct-legal">{company.name} · SIRET {company.siret} · Membre FEPS</p>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    .ct { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .ct-grid { display: grid; gap: 2rem; }
+    .ct-form { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-2xl); padding: clamp(1.5rem, 3vw, 2.25rem); }
+    fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+    legend { font-weight: 700; color: var(--color-primary); margin-bottom: 0.6rem; }
+    .ct-radios { display: flex; gap: 0.75rem; }
+    .ct-radios label { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border: 1.5px solid var(--color-line); border-radius: var(--radius-md); cursor: pointer; font-weight: 600; }
+    .ct-radios input { accent-color: var(--color-accent); }
+    .ct-row { display: grid; gap: 1rem; margin-bottom: 1rem; }
+    .ct-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .ct-field label { font-weight: 700; color: var(--color-primary); font-size: 0.92rem; }
+    .opt { font-weight: 400; color: var(--color-neutral-400); }
+    .ct-field input, .ct-field textarea {
+      border: 1.5px solid var(--color-line); border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem; font: inherit; color: var(--color-primary); background: var(--color-cream);
+    }
+    .ct-field input:focus-visible, .ct-field textarea:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 1px; border-color: var(--color-accent); }
+    .ct-consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; color: var(--color-neutral-600); margin: 0.5rem 0 1.25rem; }
+    .ct-consent input { margin-top: 0.2rem; accent-color: var(--color-accent); }
+    .ct-submit {
+      display: inline-flex; align-items: center; gap: 0.5rem; width: 100%; justify-content: center;
+      padding: 1rem 1.4rem; border: 0; border-radius: var(--radius-lg);
+      background: var(--color-accent); color: var(--color-primary); font-weight: 700; font-size: 1.05rem; cursor: pointer;
+      box-shadow: var(--shadow-gold); transition: transform 0.25s var(--ease-out-soft), background 0.2s;
+    }
+    .ct-submit:hover { transform: translateY(-2px); background: var(--color-accent-dark); }
+    .ct-micro { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.9rem; font-size: 0.85rem; color: var(--color-neutral-600); }
+    .ct-micro svg { color: var(--color-accent-dark); }
+    .ct-note { margin-top: 0.5rem; font-size: 0.78rem; color: var(--color-neutral-400); }
+
+    .ct-card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; }
+    .ct-card h2 { font-size: 1.3rem; }
+    .ct-card ul { list-style: none; display: grid; gap: 0.85rem; margin: 1rem 0; }
+    .ct-card li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; color: var(--color-neutral-700); }
+    .ct-card li svg { color: var(--color-accent-dark); flex: none; margin-top: 0.15rem; }
+    .ct-all, .ct-sim { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: var(--color-accent-dark); }
+    .ct-card-dark { background: var(--color-primary); color: var(--color-cream); border-color: transparent; }
+    .ct-card-dark svg { color: var(--color-accent-soft); }
+    .ct-card-dark p { margin: 0.75rem 0 1rem; }
+    .ct-card-dark strong { color: #fff; }
+    .ct-sim { color: var(--color-accent-soft); }
+    .ct-legal { font-size: 0.78rem; color: var(--color-neutral-400); }
+
+    @media (min-width: 560px) { .ct-row { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 980px) { .ct-grid { grid-template-columns: 1.4fr 0.9fr; align-items: start; } }
+  </style>
+</Layout>

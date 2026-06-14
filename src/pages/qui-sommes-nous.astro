@@ -1,0 +1,94 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+import { company, fourS } from "../data/site";
+
+const facts = [
+  { k: "Créée en", v: String(company.foundedYear), ic: "calendar" },
+  { k: "Capital", v: company.capital, ic: "wallet" },
+  { k: "Fédération", v: "FEPS", ic: "badge" },
+  { k: "Satisfaction", v: `${company.satisfaction} %`, ic: "star" },
+];
+---
+<Layout
+  title="Qui sommes-nous — The PORTERS"
+  description="The PORTERS, société de portage salarial créée en 2016, membre de la FEPS. 100 % en ligne, 100 % humain."
+>
+  <PageHero
+    eyebrow="The PORTERS"
+    title="L'atelier du portage salarial."
+    lead="Depuis 2016, nous conjuguons une plateforme 100 % en ligne et un accompagnement profondément humain. Notre métier : porter votre activité pour que vous puissiez vous concentrer sur la vôtre."
+    crumbs={[{ label: "Qui sommes-nous" }]}
+  />
+
+  <section class="facts">
+    <div class="shell facts-grid">
+      {facts.map((f, i) => (
+        <div class="fact" data-reveal style={`--reveal-delay:${i * 70}ms`}>
+          <Icon name={f.ic} size={24} />
+          <p class="fact-v">{f.v}</p>
+          <p class="fact-k">{f.k}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="shell two">
+      <div data-reveal>
+        <p class="eyebrow">Notre mission</p>
+        <h2>Indépendant dans vos missions, salarié dans vos droits.</h2>
+        <p>The PORTERS transforme votre chiffre d'affaires en rémunération, et vous fait bénéficier de tous les avantages sociaux du salariat. Vous gardez votre liberté de consultant&nbsp;; nous prenons en charge la facturation, la paie, les déclarations et l'accompagnement.</p>
+        <p>« Plus de réactivité et de souplesse, version 2.0 »&nbsp;: saisie d'activité en ligne, tableau de bord personnel, facturation. « Plus d'écoute et de services au quotidien »&nbsp;: un suivi de carrière personnalisé et un coaching RH sur mesure.</p>
+        <Button href="/contact/" variant="secondary" iconLeft="calendar">Échanger avec nous</Button>
+      </div>
+      <aside class="values" data-reveal style="--reveal-delay:120ms">
+        <p class="values-title">Nos 4&nbsp;S</p>
+        {fourS.map((s) => (
+          <div class="value"><span>{s.letter}</span><div><strong>{s.title}</strong><p>{s.text}</p></div></div>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <section class="legal-band">
+    <div class="shell">
+      <p>
+        <strong>{company.name}</strong> — Société au capital de {company.capital}.
+        SIRET {company.siret}. Membre de la {company.federation}.
+      </p>
+    </div>
+  </section>
+
+  <style>
+    .facts { padding-block: clamp(2rem, 4vw, 3rem); }
+    .facts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .fact { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: 1.5rem; text-align: center; }
+    .fact svg { color: var(--color-accent-dark); }
+    .fact-v { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--color-primary); margin-top: 0.5rem; }
+    .fact-k { font-size: 0.85rem; color: var(--color-neutral-500); }
+
+    .story { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .two { display: grid; gap: 2.5rem; align-items: start; }
+    .story h2 { font-size: var(--text-2xl); margin-top: 0.6rem; }
+    .story p { margin-top: 1rem; color: var(--color-neutral-700); }
+    .story .eyebrow + h2 { margin-top: 0.6rem; }
+    .story > .two > div > :global(.pt-btn) { margin-top: 1.5rem; }
+
+    .values { background: var(--color-primary); color: var(--color-cream); border-radius: var(--radius-2xl); padding: 1.75rem; }
+    .values-title { font-family: var(--font-display); color: var(--color-accent-soft); font-size: 1.3rem; margin-bottom: 1.25rem; }
+    .value { display: flex; gap: 1rem; padding-block: 0.85rem; border-top: 1px solid color-mix(in srgb, #fff 12%, transparent); }
+    .value:first-of-type { border-top: 0; }
+    .value > span { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-primary); font-family: var(--font-display); font-weight: 600; }
+    .value strong { color: #fff; }
+    .value p { font-size: 0.88rem; color: color-mix(in srgb, var(--color-cream) 75%, transparent); margin-top: 0.2rem; }
+
+    .legal-band { padding-block: 2rem; background: var(--color-secondary); }
+    .legal-band p { font-size: 0.9rem; color: var(--color-neutral-600); }
+
+    @media (min-width: 640px) { .facts-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 980px) { .two { grid-template-columns: 1.3fr 0.7fr; } }
+  </style>
+</Layout>

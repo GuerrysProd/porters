@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/home/Hero.astro";
+import TrustBar from "../components/home/TrustBar.astro";
+import HowItWorks from "../components/home/HowItWorks.astro";
+import SimulatorSection from "../components/home/SimulatorSection.astro";
+import WhyPorters from "../components/home/WhyPorters.astro";
+import Testimonials from "../components/home/Testimonials.astro";
+import Audiences from "../components/home/Audiences.astro";
+import Referral from "../components/home/Referral.astro";
+
+// Données structurées spécifiques à l'accueil
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "The PORTERS",
+  url: "https://porters.fr",
+};
+---
+
+<Layout jsonLd={faqLd}>
+  <Hero />
+  <TrustBar />
+  <HowItWorks />
+  <SimulatorSection />
+  <WhyPorters />
+  <Testimonials />
+  <Audiences />
+  <Referral />
+</Layout>

@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import { company, A_VALIDER } from "../data/site";
+---
+<Layout title="Mentions légales — The PORTERS" description="Mentions légales de The PORTERS.">
+  <PageHero eyebrow="Légal" title="Mentions légales." crumbs={[{ label: "Mentions légales" }]} />
+  <section class="ml">
+    <div class="shell ml-body" data-reveal>
+      <h2>Éditeur du site</h2>
+      <p>
+        <strong>{company.name}</strong><br />
+        Société de portage salarial créée en {company.foundedYear}.<br />
+        Société au capital de {company.capital}.<br />
+        SIRET&nbsp;: {company.siret}.<br />
+        Membre de la {company.federation}.
+      </p>
+
+      <h2>Siège social</h2>
+      <p>26 rue de Berri, 75008 Paris.</p>
+
+      <h2>Directeur de la publication</h2>
+      <p>{A_VALIDER}</p>
+
+      <h2>Hébergement</h2>
+      <p>{A_VALIDER} — nom et coordonnées de l'hébergeur à compléter.</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus de ce site (textes, visuels, logo « The PORTERS ») est protégé. Toute reproduction sans autorisation est interdite.</p>
+
+      <p class="ml-note">Les champs marqués <strong>{A_VALIDER}</strong> doivent être complétés par The PORTERS avant mise en ligne.</p>
+    </div>
+  </section>
+  <style>
+    .ml { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+    .ml-body { max-width: 50rem; }
+    .ml-body h2 { font-size: 1.3rem; margin-top: 2rem; }
+    .ml-body p { margin-top: 0.6rem; color: var(--color-neutral-700); line-height: 1.7; }
+    .ml-note { margin-top: 2.5rem; font-size: 0.85rem; color: var(--color-neutral-500); }
+    .ml-note strong { color: var(--color-accent-dark); }
+  </style>
+</Layout>

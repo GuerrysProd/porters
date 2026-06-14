@@ -1,0 +1,255 @@
+---
+import Logo from "./Logo.astro";
+import Button from "./Button.astro";
+import Icon from "./Icon.astro";
+import { nav } from "../data/site";
+---
+<header class="pt-header" data-header>
+  <div class="pt-header-inner shell">
+    <Logo />
+
+    <nav class="pt-nav" aria-label="Navigation principale">
+      <ul>
+        {nav.map((item) => (
+          <li class={item.children ? "has-children" : ""}>
+            <a href={item.href}>
+              {item.label}
+              {item.children && <Icon name="chevron-down" size={16} />}
+            </a>
+            {item.children && (
+              <div class="pt-mega">
+                <ul>
+                  {item.children.map((c) => (
+                    <li><a href={c.href}>{c.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="pt-header-cta">
+      <Button href="/simulez-vos-revenus/" variant="primary" iconLeft="bolt" class="pt-cta-desktop">
+        Simulez vos revenus
+      </Button>
+      <button class="pt-burger" data-burger aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="pt-mobile">
+        <Icon name="menu" size={26} />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menu plein écran mobile -->
+<div class="pt-mobile on-dark" id="pt-mobile" data-mobile hidden>
+  <div class="pt-mobile-top shell">
+    <Logo variant="light" />
+    <button class="pt-burger light" data-close aria-label="Fermer le menu">
+      <Icon name="close" size={28} />
+    </button>
+  </div>
+  <nav class="pt-mobile-nav shell" aria-label="Navigation mobile">
+    <ul>
+      {nav.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+          {item.children && (
+            <ul class="pt-mobile-sub">
+              {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+    <Button href="/simulez-vos-revenus/" variant="primary" size="lg" iconLeft="bolt" class="pt-mobile-cta">
+      Simulez vos revenus
+    </Button>
+  </nav>
+</div>
+
+<style>
+  .pt-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: color-mix(in srgb, var(--color-cream) 80%, transparent);
+    backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .pt-header[data-scrolled] {
+    background: color-mix(in srgb, var(--color-cream) 94%, #fff);
+    border-bottom-color: var(--color-line);
+    box-shadow: var(--shadow-sm);
+  }
+  .pt-header-inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  /* ---- Desktop nav ---- */
+  .pt-nav { display: none; }
+  .pt-nav > ul {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+  }
+  .pt-nav li { position: relative; }
+  .pt-nav > ul > li > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.6rem 0.85rem;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    transition: color 0.2s, background 0.2s;
+  }
+  .pt-nav > ul > li > a:hover { color: var(--color-accent-dark); }
+  .pt-nav .has-children > a svg { transition: transform 0.25s; }
+  .pt-nav .has-children:hover > a svg { transform: rotate(180deg); }
+
+  /* Mega dropdown */
+  .pt-mega {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    min-width: 16rem;
+    padding: 0.6rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .pt-nav .has-children:hover .pt-mega,
+  .pt-nav .has-children:focus-within .pt-mega {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .pt-mega ul { list-style: none; }
+  .pt-mega a {
+    display: block;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-neutral-700);
+    transition: background 0.18s, color 0.18s;
+  }
+  .pt-mega a:hover { background: var(--color-secondary); color: var(--color-primary); }
+
+  .pt-header-cta { display: flex; align-items: center; gap: 0.75rem; }
+  .pt-cta-desktop { display: none; }
+
+  /* ---- Burger ---- */
+  .pt-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem; height: 2.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .pt-burger.light { color: var(--color-cream); }
+  .pt-burger:hover { background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
+
+  /* ---- Mobile full-screen ---- */
+  .pt-mobile {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--color-primary);
+    color: var(--color-cream);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease-out-soft), transform 0.3s var(--ease-out-soft);
+  }
+  .pt-mobile[data-open] { opacity: 1; transform: none; }
+  .pt-mobile-top {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+  }
+  .pt-mobile-nav { padding-block: 1.5rem 3rem; }
+  .pt-mobile-nav > ul { list-style: none; }
+  .pt-mobile-nav > ul > li { border-bottom: 1px solid color-mix(in srgb, #fff 12%, transparent); padding-block: 0.4rem; }
+  .pt-mobile-nav > ul > li > a {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    color: var(--color-cream);
+    padding-block: 0.7rem;
+  }
+  .pt-mobile-sub { list-style: none; padding: 0 0 0.6rem 0.2rem; }
+  .pt-mobile-sub a {
+    display: block;
+    color: color-mix(in srgb, var(--color-cream) 75%, transparent);
+    font-weight: 600;
+    padding: 0.4rem 0;
+  }
+  .pt-mobile-sub a:hover { color: var(--color-accent-soft); }
+  .pt-mobile-cta { width: 100%; margin-top: 2rem; }
+
+  @media (min-width: 1024px) {
+    .pt-nav { display: block; }
+    .pt-cta-desktop { display: inline-flex; }
+    .pt-burger { display: none; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 8) header.setAttribute("data-scrolled", "");
+    else header.removeAttribute("data-scrolled");
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const mobile = document.querySelector<HTMLElement>("[data-mobile]");
+  const burger = document.querySelector<HTMLButtonElement>("[data-burger]");
+  const close = document.querySelector<HTMLButtonElement>("[data-close]");
+
+  const open = () => {
+    if (!mobile) return;
+    mobile.hidden = false;
+    requestAnimationFrame(() => mobile.setAttribute("data-open", ""));
+    burger?.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  };
+  const shut = () => {
+    if (!mobile) return;
+    mobile.removeAttribute("data-open");
+    burger?.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    setTimeout(() => { if (mobile) mobile.hidden = true; }, 300);
+  };
+
+  burger?.addEventListener("click", open);
+  close?.addEventListener("click", shut);
+  mobile?.querySelectorAll("a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); });
+</script>

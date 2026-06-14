@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Démo — Widget simulateur The PORTERS (intégration WordPress)</title>
+  <!--
+    Ce fichier montre comment intégrer le simulateur dans N'IMPORTE QUELLE page
+    (thème WordPress existant, page HTML, etc.), sans dépendance ni build.
+
+    1) Copiez porters-simulateur.js sur votre serveur.
+    2) Ajoutez les 2 lignes ci-dessous où vous voulez le simulateur.
+    Les couleurs s'adaptent automatiquement si la page expose les tokens
+    --color-primary / --color-accent ; sinon, des couleurs de repli (charte
+    The PORTERS) sont utilisées.
+  -->
+  <style>
+    /* (Optionnel) Réglage des couleurs de marque depuis la page hôte */
+    :root {
+      --color-primary: #243744;
+      --color-accent: #c49c4a;
+      --color-accent-dark: #a8843a;
+      --color-cream: #fbf8f2;
+    }
+    body {
+      margin: 0; padding: 2rem 1rem; background: #fbf8f2;
+      font-family: system-ui, sans-serif; color: #243744;
+    }
+    .wrap { max-width: 72rem; margin: 0 auto; }
+    h1 { font-size: 1.5rem; }
+    code { background: #f1f5f8; padding: 0.15rem 0.4rem; border-radius: 4px; }
+    .snippet { background: #243744; color: #e3c98e; padding: 1rem 1.25rem; border-radius: 12px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Simulateur The PORTERS — démo d'intégration</h1>
+    <p>Intégration en deux lignes, sans framework :</p>
+    <pre class="snippet">&lt;div id="porters-simulateur" data-contact-url="/contact/"&gt;&lt;/div&gt;
+&lt;script type="module" src="porters-simulateur.js"&gt;&lt;/script&gt;</pre>
+
+    <!-- ↓↓↓ L'intégration réelle ↓↓↓ -->
+    <div id="porters-simulateur" data-contact-url="/contact/"></div>
+    <script type="module" src="porters-simulateur.js"></script>
+    <!-- ↑↑↑ -->
+  </div>
+</body>
+</html>

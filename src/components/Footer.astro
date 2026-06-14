@@ -1,0 +1,155 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import Button from "./Button.astro";
+import { company, agencies, nav } from "../data/site";
+const year = new Date().getFullYear();
+const confirmedAgencies = agencies.filter((a) => a.confirmed);
+---
+<footer class="pt-footer on-dark">
+  <!-- Bandeau CTA final -->
+  <div class="pt-footer-cta">
+    <div class="shell pt-footer-cta-inner">
+      <div>
+        <p class="eyebrow">Prêt à franchir le pas&nbsp;?</p>
+        <h2>Estimez votre salaire en portage<br />en moins d'une minute.</h2>
+      </div>
+      <div class="pt-footer-cta-actions">
+        <Button href="/simulez-vos-revenus/" variant="primary" size="lg" iconLeft="bolt">Simuler mes revenus</Button>
+        <Button href="/contact/" variant="white" size="lg" iconLeft="calendar">Prendre rendez-vous</Button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell pt-footer-main">
+    <div class="pt-footer-brand">
+      <Logo variant="light" />
+      <p class="pt-footer-baseline">{company.baseline}</p>
+      <p class="pt-footer-fed">
+        <Icon name="badge" size={18} />
+        Membre {company.federation}
+      </p>
+    </div>
+
+    <nav class="pt-footer-cols" aria-label="Plan du site">
+      {nav.map((item) => (
+        <div class="pt-footer-col">
+          <p class="pt-footer-heading">{item.label}</p>
+          <ul>
+            {item.children
+              ? item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)
+              : <li><a href={item.href}>{item.label}</a></li>}
+          </ul>
+        </div>
+      ))}
+
+      <div class="pt-footer-col">
+        <p class="pt-footer-heading">Nos agences</p>
+        <ul>
+          {confirmedAgencies.map((a) => (
+            <li>
+              <a href="/agences/">
+                <strong>{a.city}</strong><br />
+                <span>{a.address}, {a.zip}</span>
+              </a>
+            </li>
+          ))}
+          <li><a href="/agences/" class="pt-footer-more">Voir toutes les agences →</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="shell pt-footer-bottom">
+    <p>
+      © {year} {company.name} — Société au capital de {company.capital} · SIRET {company.siret}
+    </p>
+    <ul class="pt-footer-legal">
+      <li><a href="/mentions-legales/">Mentions légales</a></li>
+      <li><a href="/confidentialite/">Confidentialité</a></li>
+      <li><a href="/cookies/">Cookies</a></li>
+      <li><a href="/cgv/">CGV</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .pt-footer {
+    background: var(--color-primary);
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+  }
+
+  .pt-footer-cta {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    border-bottom: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .pt-footer-cta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    align-items: flex-start;
+  }
+  .pt-footer-cta h2 { color: #fff; font-size: var(--text-2xl); margin-top: 0.4rem; }
+  .pt-footer-cta-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+  .pt-footer-main {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2.5rem;
+  }
+  .pt-footer-baseline {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-accent-soft);
+    margin-top: 1rem;
+  }
+  .pt-footer-fed {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 0.9rem; font-size: 0.9rem;
+  }
+
+  .pt-footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+  }
+  .pt-footer-heading {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+  }
+  .pt-footer-col ul { list-style: none; display: grid; gap: 0.55rem; }
+  .pt-footer-col a {
+    font-size: 0.95rem;
+    color: color-mix(in srgb, var(--color-cream) 72%, transparent);
+    transition: color 0.18s;
+  }
+  .pt-footer-col a:hover { color: var(--color-accent-soft); }
+  .pt-footer-col a span { color: color-mix(in srgb, var(--color-cream) 55%, transparent); font-size: 0.85rem; }
+  .pt-footer-more { color: var(--color-accent-soft) !important; font-weight: 700; }
+
+  .pt-footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block: 1.75rem 2.5rem;
+    border-top: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    font-size: 0.85rem;
+  }
+  .pt-footer-legal { display: flex; flex-wrap: wrap; gap: 1.25rem; list-style: none; }
+  .pt-footer-legal a:hover { color: var(--color-accent-soft); }
+
+  @media (min-width: 720px) {
+    .pt-footer-cta-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    .pt-footer-cols { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .pt-footer-main { grid-template-columns: 1fr 2.4fr; }
+    .pt-footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+</style>

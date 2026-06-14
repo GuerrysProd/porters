@@ -1,0 +1,48 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import Icon from "../../components/Icon.astro";
+
+const faq = [
+  { q: "Qu'est-ce que le portage salarial ?", a: "Un statut qui vous permet d'exercer en indépendant tout en étant salarié de la société de portage : vous facturez vos missions, elle vous verse un salaire et gère l'administratif." },
+  { q: "Qui peut devenir consultant porté ?", a: "Les professionnels autonomes qui réalisent des prestations intellectuelles (conseil, IT, gestion de projet, etc.) et négocient eux-mêmes leurs missions." },
+  { q: "Quels sont mes droits en portage ?", a: "Vous bénéficiez du statut de salarié : assurance chômage, retraite, prévoyance, mutuelle et accès à la formation." },
+  { q: "En combien de temps puis-je démarrer ?", a: "Le démarrage d'une mission est possible en 24 h ouvrables." },
+  { q: "Comment sont calculés mes revenus ?", a: "Votre chiffre d'affaires, diminué des frais de gestion et des charges sociales, devient votre salaire. Utilisez le simulateur pour une estimation immédiate." },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Layout title="FAQ — The PORTERS" description="Questions fréquentes sur le portage salarial." jsonLd={faqLd}>
+  <PageHero
+    eyebrow="FAQ"
+    title="Vos questions, nos réponses."
+    crumbs={[{ label: "Ressources", href: "/ressources/" }, { label: "FAQ" }]}
+  />
+  <section class="faqp">
+    <div class="shell">
+      <div class="faqp-list">
+        {faq.map((f, i) => (
+          <details data-reveal style={`--reveal-delay:${i * 50}ms`} open={i === 0}>
+            <summary>{f.q}<Icon name="chevron-down" size={20} /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <style>
+    .faqp { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+    .faqp-list { display: grid; gap: 0.75rem; max-width: 52rem; }
+    .faqp details { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: 0 1.25rem; }
+    .faqp summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; cursor: pointer; font-weight: 700; color: var(--color-primary); list-style: none; }
+    .faqp summary::-webkit-details-marker { display: none; }
+    .faqp summary svg { transition: transform 0.25s var(--ease-out-soft); flex: none; color: var(--color-accent-dark); }
+    .faqp details[open] summary svg { transform: rotate(180deg); }
+    .faqp details p { padding-bottom: 1.2rem; color: var(--color-neutral-600); }
+  </style>
+</Layout>

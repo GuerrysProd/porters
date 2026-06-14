@@ -1,0 +1,146 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CookieBanner from "../components/CookieBanner.astro";
+import { company } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  jsonLd?: object | object[];
+  noHeader?: boolean;
+}
+
+const {
+  title = "Portage salarial pour consultants et indépendants — The PORTERS",
+  description = "Devenez libre et indépendant grâce au portage salarial. Optimisez vos revenus, libérez-vous de l'administratif et gardez votre statut de salarié. Simulez votre salaire en 1 minute.",
+  ogImage = "/brand/the-porters-logo.png",
+  jsonLd,
+  noHeader = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, company.url).href;
+
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  url: company.url,
+  slogan: company.baseline,
+  foundingDate: String(company.foundedYear),
+  memberOf: { "@type": "Organization", name: "FEPS — Fédération Européenne du Portage Salarial" },
+  description,
+};
+const ldItems = [organizationLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, company.url).href} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={company.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#243744" />
+
+    {ldItems.map((item) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body>
+    <a href="#main" class="pt-skip">Aller au contenu</a>
+    {!noHeader && <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CookieBanner />
+
+    <style>
+      body { margin: 0; min-height: 100dvh; }
+      main { padding-top: var(--header-h); }
+      .pt-skip {
+        position: fixed;
+        top: 0.5rem; left: 0.5rem;
+        z-index: 200;
+        padding: 0.7rem 1.1rem;
+        background: var(--color-primary);
+        color: #fff;
+        border-radius: var(--radius-sm);
+        font-weight: 700;
+        transform: translateY(-150%);
+        transition: transform 0.2s;
+      }
+      .pt-skip:focus { transform: translateY(0); }
+    </style>
+
+    <!-- Apparitions au scroll (Intersection Observer) -->
+    <script>
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reveals = document.querySelectorAll("[data-reveal]");
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // ---- Compteurs animés (count-up) ----
+      const fmt = (n: number) => n.toLocaleString("fr-FR");
+      const countEls = document.querySelectorAll<HTMLElement>("[data-countup]");
+      const runCount = (el: HTMLElement) => {
+        const target = Number(el.getAttribute("data-countup") || "0");
+        if (prefersReduced) { el.textContent = fmt(target); return; }
+        const dur = 1300;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      if (!("IntersectionObserver" in window)) {
+        countEls.forEach(runCount);
+      } else {
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              runCount(entry.target as HTMLElement);
+              cio.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.5 });
+        countEls.forEach((el) => cio.observe(el));
+      }
+    </script>
+  </body>
+</html>

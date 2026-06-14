@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+interface Crumb { label: string; href?: string; }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+}
+const { eyebrow, title, lead, crumbs = [] } = Astro.props;
+---
+<header class="ph">
+  <div class="ph-glow" aria-hidden="true"></div>
+  <div class="shell">
+    {crumbs.length > 0 && (
+      <nav class="ph-crumbs" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="/">Accueil</a></li>
+          {crumbs.map((c) => (
+            <li>
+              <Icon name="chevron-down" size={14} class="ph-sep" />
+              {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+    <h1 data-reveal style="--reveal-delay:60ms">{title}</h1>
+    {lead && <p class="ph-lead" data-reveal style="--reveal-delay:120ms">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .ph {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+    background:
+      radial-gradient(110% 80% at 100% 0%, color-mix(in srgb, var(--color-secondary) 75%, transparent), transparent 60%),
+      var(--color-cream);
+  }
+  .ph-glow {
+    position: absolute; top: -10rem; right: -6rem;
+    width: 28rem; height: 28rem;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent 65%);
+    pointer-events: none;
+  }
+  .ph .shell { position: relative; }
+  .ph-crumbs { margin-bottom: 1.5rem; }
+  .ph-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; list-style: none; font-size: 0.85rem; }
+  .ph-crumbs li { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--color-neutral-500); }
+  .ph-crumbs a { color: var(--color-neutral-500); }
+  .ph-crumbs a:hover { color: var(--color-accent-dark); }
+  .ph-crumbs [aria-current] { color: var(--color-primary); font-weight: 700; }
+  .ph-sep { color: var(--color-neutral-300); transform: rotate(-90deg); }
+  .ph h1 { font-size: var(--text-3xl); margin-top: 0.7rem; max-width: 22ch; }
+  .ph-lead { margin-top: 1.1rem; font-size: var(--text-lg); color: var(--color-neutral-600); max-width: 46rem; }
+</style>

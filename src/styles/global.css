@@ -1,0 +1,129 @@
+/* =============================================================
+   THE PORTERS — Feuille de style globale
+   ============================================================= */
+@import "tailwindcss";
+
+/* Polices auto-hébergées (RGPD / CNIL — pas de CDN Google) */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource/quattrocento-sans/400.css";
+@import "@fontsource/quattrocento-sans/700.css";
+
+/* Design tokens (génère aussi les utilitaires Tailwind) */
+@import "./tokens.css";
+
+/* -------------------------------------------------------------
+   Base
+   ------------------------------------------------------------- */
+@layer base {
+  :root {
+    --header-h: 4.75rem;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-body);
+    background: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    color: var(--color-primary);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Focus visible accessible (RGAA/WCAG) */
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  /* Sur fond nuit, l'or clair reste visible */
+  .on-dark :focus-visible { outline-color: var(--color-accent-soft); }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  img { max-width: 100%; height: auto; }
+}
+
+/* -------------------------------------------------------------
+   Utilitaires de composition
+   ------------------------------------------------------------- */
+@layer components {
+  .container-px { padding-inline: clamp(1.25rem, 5vw, 4rem); }
+
+  .shell {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+  }
+  .on-dark .eyebrow { color: var(--color-accent-soft); }
+
+  /* Filet doré décoratif */
+  .gold-rule {
+    width: 3rem; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-accent), transparent);
+  }
+}
+
+/* -------------------------------------------------------------
+   Apparitions au scroll (Intersection Observer ajoute .is-visible)
+   ------------------------------------------------------------- */
+@layer utilities {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------
+   Respect de prefers-reduced-motion (exigence du brief)
+   ------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

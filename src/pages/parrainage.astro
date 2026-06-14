@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+import { referral } from "../data/site";
+
+const how = [
+  { t: "Vous parrainez", d: "Recommandez The PORTERS à un consultant de votre réseau." },
+  { t: "Il démarre sa mission", d: "Votre filleul rejoint le portage et facture ses prestations." },
+  { t: "Vous êtes récompensé", d: `Vous recevez ${referral.amount} ${referral.format} ${referral.condition}.` },
+];
+---
+<Layout
+  title="Parrainage — Gagnez 200 € — The PORTERS"
+  description="Parrainez un consultant et recevez 200 € en chèques cadeaux lorsque votre filleul atteint 7 500 € de prestations facturées."
+>
+  <PageHero
+    eyebrow="Parrainage"
+    title="Partagez l'atelier, gagnez 200 €."
+    lead={`Recommandez The PORTERS autour de vous et recevez ${referral.amount} ${referral.format} ${referral.condition}.`}
+    crumbs={[{ label: "Parrainage" }]}
+  />
+
+  <section class="pr">
+    <div class="shell">
+      <ol class="pr-steps">
+        {how.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 100}ms`}>
+            <span class="pr-n">{i + 1}</span>
+            <h2>{s.t}</h2>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="pr-cta" data-reveal>
+        <div class="pr-glow" aria-hidden="true"></div>
+        <span class="pr-ic"><Icon name="gift" size={32} /></span>
+        <div class="pr-cta-body">
+          <h2>Prêt à parrainer ?</h2>
+          <p>Indiquez-nous le contact de votre filleul, on s'occupe du reste.</p>
+        </div>
+        <Button href="/contact/" variant="primary" iconLeft="gift">Parrainer maintenant</Button>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .pr { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .pr-steps { list-style: none; display: grid; gap: 1.25rem; }
+    .pr-steps li { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-xl); padding: 2rem 1.75rem; }
+    .pr-n { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-accent); color: var(--color-primary); font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; }
+    .pr-steps h2 { font-size: 1.4rem; margin-top: 1rem; }
+    .pr-steps p { margin-top: 0.5rem; color: var(--color-neutral-600); }
+
+    .pr-cta { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; margin-top: 2.5rem; background: var(--color-primary); color: var(--color-cream); border-radius: var(--radius-2xl); padding: clamp(1.75rem, 4vw, 3rem); }
+    .pr-glow { position: absolute; bottom: -8rem; right: -6rem; width: 22rem; height: 22rem; background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 65%); }
+    .pr-ic { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: var(--radius-lg); background: var(--color-accent); color: var(--color-primary); }
+    .pr-cta-body { position: relative; flex: 1; }
+    .pr-cta h2 { color: #fff; font-size: var(--text-xl); }
+    .pr-cta p { margin-top: 0.5rem; color: color-mix(in srgb, var(--color-cream) 78%, transparent); }
+
+    @media (min-width: 768px) {
+      .pr-steps { grid-template-columns: repeat(3, 1fr); }
+      .pr-cta { flex-direction: row; align-items: center; }
+    }
+  </style>
+</Layout>

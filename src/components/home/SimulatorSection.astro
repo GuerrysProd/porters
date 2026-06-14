@@ -1,0 +1,51 @@
+---
+import Icon from "../Icon.astro";
+---
+<section class="simsec" id="simulateur">
+  <div class="shell">
+    <header class="simsec-head" data-reveal>
+      <p class="eyebrow">Le simulateur</p>
+      <h2>Votre salaire net, en temps réel.</h2>
+      <p class="simsec-intro">
+        Ajustez votre TJM et vos jours travaillés&nbsp;: le calcul se met à jour
+        instantanément. Décomposition transparente, comparaison honnête avec la
+        micro-entreprise, aucune donnée demandée.
+      </p>
+      <ul class="simsec-tags">
+        <li><Icon name="bolt" size={16} /> Calcul instantané</li>
+        <li><Icon name="check" size={16} /> Sans inscription</li>
+        <li><Icon name="shield" size={16} /> 100&nbsp;% transparent</li>
+      </ul>
+    </header>
+
+    <div class="simsec-mount" data-reveal style="--reveal-delay:120ms">
+      <porters-simulateur contact-url="/contact/"></porters-simulateur>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../simulateur/porters-simulateur";
+</script>
+
+<style>
+  .simsec {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    background:
+      radial-gradient(90% 50% at 50% 0%, color-mix(in srgb, var(--color-secondary) 60%, transparent), transparent 60%),
+      var(--color-cream);
+  }
+  .simsec-head { max-width: 42rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .simsec-head h2 { font-size: var(--text-3xl); margin-top: 0.7rem; }
+  .simsec-intro { margin-top: 1rem; color: var(--color-neutral-600); font-size: var(--text-lg); }
+  .simsec-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; list-style: none;
+  }
+  .simsec-tags li {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.45rem 0.85rem; border-radius: 999px;
+    background: #fff; border: 1px solid var(--color-line);
+    font-size: 0.85rem; font-weight: 700; color: var(--color-primary);
+  }
+  .simsec-tags svg { color: var(--color-accent-dark); }
+</style>

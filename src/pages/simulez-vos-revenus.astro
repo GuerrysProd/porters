@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+
+const steps = [
+  { t: "Votre chiffre d'affaires", d: "TJM × jours travaillés = votre facturation mensuelle." },
+  { t: "Les frais de gestion", d: "La part The PORTERS, déduite du chiffre d'affaires." },
+  { t: "Les charges sociales", d: "Patronales puis salariales : elles financent vos droits (chômage, retraite…)." },
+  { t: "Votre salaire net", d: "Ce qu'il vous reste, plus le remboursement de vos frais professionnels." },
+];
+
+const faq = [
+  { q: "Le résultat est-il contractuel ?", a: "Non. C'est une estimation indicative. Un chargé d'affaires vous établit une simulation personnalisée sous 24 h, en fonction de votre situation réelle." },
+  { q: "Mes données sont-elles enregistrées ?", a: "Non. Le calcul est réalisé localement dans votre navigateur. Aucune donnée n'est envoyée ni stockée tant que vous ne nous contactez pas." },
+  { q: "Pourquoi comparer avec la micro-entreprise ?", a: "Pour être transparents : en cash brut, la micro peut sembler proche. Mais le portage inclut chômage, retraite, prévoyance, mutuelle et frais déductibles — c'est le vrai écart de valeur." },
+  { q: "Puis-je ajuster les taux ?", a: "Oui, via le mode avancé. Les taux affichés sont des paramètres indicatifs à valider avec votre chargé d'affaires." },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+<Layout
+  title="Simulez vos revenus en portage salarial — The PORTERS"
+  description="Estimez votre salaire net en portage salarial en temps réel. Calcul transparent, comparaison honnête avec la micro-entreprise, sans inscription."
+  jsonLd={faqLd}
+>
+  <PageHero
+    eyebrow="Le simulateur"
+    title="Estimez votre salaire net en portage."
+    lead="Ajustez votre TJM et vos jours travaillés : le calcul se met à jour en temps réel. Transparent, sans inscription, et accompagné d'une comparaison honnête avec la micro-entreprise."
+    crumbs={[{ label: "Simulez vos revenus" }]}
+  />
+
+  <section class="sim-page">
+    <div class="shell">
+      <div data-reveal>
+        <porters-simulateur contact-url="/contact/"></porters-simulateur>
+      </div>
+    </div>
+  </section>
+
+  <section class="explain">
+    <div class="shell">
+      <header data-reveal>
+        <p class="eyebrow">Comment on calcule</p>
+        <h2>Du chiffre d'affaires au salaire net.</h2>
+      </header>
+      <ol class="explain-steps">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <span class="explain-n">{i + 1}</span>
+            <div><h3>{s.t}</h3><p>{s.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="shell">
+      <header data-reveal>
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2>Tout savoir sur l'estimation.</h2>
+      </header>
+      <div class="faq-list">
+        {faq.map((f, i) => (
+          <details data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <summary>{f.q}<Icon name="chevron-down" size={20} /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import "../simulateur/porters-simulateur";
+  </script>
+
+  <style>
+    .sim-page { padding-block: clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4rem); }
+    .explain { padding-block: clamp(2.5rem, 6vw, 4.5rem); background: var(--color-secondary); }
+    .explain h2, .faq h2 { font-size: var(--text-2xl); margin-top: 0.6rem; }
+    .explain-steps { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; }
+    .explain-steps li { display: flex; gap: 1rem; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; }
+    .explain-n {
+      flex: none; display: inline-flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem; border-radius: 50%;
+      background: var(--color-accent); color: var(--color-primary);
+      font-family: var(--font-display); font-weight: 600; font-size: 1.2rem;
+    }
+    .explain-steps h3 { font-size: 1.15rem; }
+    .explain-steps p { margin-top: 0.3rem; color: var(--color-neutral-600); font-size: 0.95rem; }
+
+    .faq { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .faq-list { margin-top: 2rem; display: grid; gap: 0.75rem; max-width: 52rem; }
+    .faq details { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: 0 1.25rem; }
+    .faq summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.1rem 0; cursor: pointer; font-weight: 700; color: var(--color-primary); list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary svg { transition: transform 0.25s var(--ease-out-soft); flex: none; color: var(--color-accent-dark); }
+    .faq details[open] summary svg { transform: rotate(180deg); }
+    .faq details p { padding-bottom: 1.2rem; color: var(--color-neutral-600); }
+
+    @media (min-width: 768px) {
+      .explain-steps { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</Layout>

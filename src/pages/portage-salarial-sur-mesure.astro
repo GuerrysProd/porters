@@ -1,0 +1,141 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+import { steps, advantages, fourS } from "../data/site";
+const stepIcons = ["briefcase", "feather", "wallet"];
+---
+<Layout
+  title="Le portage salarial sur mesure — The PORTERS"
+  description="Le portage salarial expliqué : comment ça marche, pour les consultants comme pour les entreprises, et tous les avantages inclus."
+>
+  <PageHero
+    eyebrow="Le portage salarial"
+    title="L'indépendance, version sur mesure."
+    lead="Vous gardez la maîtrise de vos missions ; nous transformons votre chiffre d'affaires en salaire, avec tous les droits du salariat. Simplicité, Souplesse, Service, Sécurité."
+    crumbs={[{ label: "Le portage salarial" }]}
+  >
+    <div class="ph-actions">
+      <Button href="/simulez-vos-revenus/" variant="primary" iconLeft="bolt">Simuler mes revenus</Button>
+      <Button href="/contact/" variant="secondary" iconLeft="calendar">Prendre rendez-vous</Button>
+    </div>
+  </PageHero>
+
+  <!-- Étapes -->
+  <section class="blk" id="etapes">
+    <div class="shell">
+      <header data-reveal><p class="eyebrow">Comment ça marche</p><h2>Trois étapes simples.</h2></header>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 100}ms`}>
+            <span class="steps-ic"><Icon name={stepIcons[i]} size={26} /></span>
+            <span class="steps-n">Étape {s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Consultants -->
+  <section class="blk alt" id="consultants">
+    <div class="shell two">
+      <div data-reveal>
+        <p class="eyebrow">Pour les consultants</p>
+        <h2>Toute la liberté, zéro renoncement.</h2>
+        <p class="lead">Vous facturez vos missions, nous gérons l'administratif. Vous percevez un vrai salaire, chaque mois, avec la protection sociale complète.</p>
+        <ul class="ticks">
+          <li><Icon name="check" size={18} /> Salaire mensuel et bulletin de paie</li>
+          <li><Icon name="check" size={18} /> Avance sur salaire incluse</li>
+          <li><Icon name="check" size={18} /> Frais professionnels déductibles</li>
+          <li><Icon name="check" size={18} /> Chômage, retraite, mutuelle, prévoyance</li>
+        </ul>
+        <Button href="/simulez-vos-revenus/" variant="primary" iconLeft="bolt">Estimer mon salaire</Button>
+      </div>
+      <div class="card-S" data-reveal style="--reveal-delay:120ms">
+        {fourS.map((s) => (
+          <div class="S-item"><span>{s.letter}</span><div><strong>{s.title}</strong><p>{s.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Entreprises -->
+  <section class="blk" id="entreprises">
+    <div class="shell two">
+      <div data-reveal>
+        <p class="eyebrow">Services aux entreprises</p>
+        <h2>Mobilisez des experts, sans la complexité RH.</h2>
+        <p class="lead">Faites appel à des consultants portés en toute conformité : pas de lien de subordination, pas de risque de requalification, une facturation claire.</p>
+        <ul class="ticks">
+          <li><Icon name="check" size={18} /> Contractualisation simple et rapide</li>
+          <li><Icon name="check" size={18} /> Démarrage de mission en 24 h</li>
+          <li><Icon name="check" size={18} /> Aucune charge de gestion de paie</li>
+          <li><Icon name="check" size={18} /> Interlocuteur dédié</li>
+        </ul>
+        <Button href="/contact/" variant="secondary" iconLeft="briefcase">Parler à un chargé d'affaires</Button>
+      </div>
+      <div class="quote-card" data-reveal style="--reveal-delay:120ms">
+        <Icon name="sparkle" size={28} />
+        <p>« Plus de réactivité et de souplesse, version 2.0 : saisie d'activité en ligne, tableau de bord, facturation — et un accompagnement humain au quotidien. »</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avantages -->
+  <section class="blk alt" id="avantages">
+    <div class="shell">
+      <header data-reveal><p class="eyebrow">Avantages & protection</p><h2>Tout est inclus, sans frais caché.</h2></header>
+      <ul class="adv">
+        {advantages.map((a, i) => (
+          <li data-reveal style={`--reveal-delay:${(i % 6) * 60}ms`}><Icon name={a.icon} size={22} /> {a.label}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <style>
+    .ph-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+    .blk { padding-block: clamp(3rem, 7vw, 5rem); }
+    .blk.alt { background: var(--color-secondary); }
+    .blk h2 { font-size: var(--text-2xl); margin-top: 0.6rem; }
+    .lead { margin-top: 1rem; color: var(--color-neutral-600); font-size: var(--text-lg); }
+
+    .steps { list-style: none; display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+    .steps li { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-xl); padding: 1.75rem; }
+    .steps-ic { display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-accent) 16%, transparent); color: var(--color-accent-dark); }
+    .steps-n { display: block; margin-top: 1rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-dark); }
+    .steps h3 { font-size: 1.3rem; margin-top: 0.3rem; }
+    .steps p { margin-top: 0.5rem; color: var(--color-neutral-600); }
+
+    .two { display: grid; gap: 2.5rem; align-items: center; }
+    .ticks { list-style: none; display: grid; gap: 0.6rem; margin: 1.5rem 0; }
+    .ticks li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+    .ticks svg { color: var(--color-accent-dark); flex: none; }
+
+    .card-S { display: grid; gap: 0.75rem; }
+    .S-item { display: flex; gap: 1rem; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: 1.1rem 1.25rem; }
+    .S-item > span { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); background: var(--color-accent); color: var(--color-primary); font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; }
+    .S-item strong { color: var(--color-primary); }
+    .S-item p { font-size: 0.9rem; color: var(--color-neutral-600); margin-top: 0.2rem; }
+
+    .quote-card { background: var(--color-primary); color: var(--color-cream); border-radius: var(--radius-2xl); padding: 2rem; }
+    .quote-card svg { color: var(--color-accent-soft); margin-bottom: 1rem; }
+    .quote-card p { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.5; color: #fff; }
+
+    .adv { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 2.5rem; }
+    .adv li { display: flex; align-items: center; gap: 0.6rem; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-md); padding: 0.9rem 1.1rem; font-weight: 600; }
+    .adv svg { color: var(--color-accent-dark); flex: none; }
+
+    @media (min-width: 768px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+      .adv { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 980px) {
+      .two { grid-template-columns: 1fr 1fr; }
+      .adv { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</Layout>

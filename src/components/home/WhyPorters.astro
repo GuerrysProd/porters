@@ -1,0 +1,111 @@
+---
+import { fourS, advantages } from "../../data/site";
+import Icon from "../Icon.astro";
+---
+<section class="why on-dark" id="why">
+  <div class="shell">
+    <header class="why-head" data-reveal>
+      <p class="eyebrow">Pourquoi The PORTERS</p>
+      <h2>L'atelier du portage&nbsp;: les 4&nbsp;S.</h2>
+      <p class="why-intro">
+        Simplicité, Souplesse, Service, Sécurité. Quatre principes qui guident chaque
+        mission que nous portons à vos côtés.
+      </p>
+    </header>
+
+    <div class="why-s">
+      {fourS.map((s, i) => (
+        <article class="why-card" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <span class="why-letter">{s.letter}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="why-adv" data-reveal>
+      <p class="why-adv-title">Tout ce qui est inclus, sans frais caché</p>
+      <ul class="why-adv-list">
+        {advantages.map((a) => (
+          <li><Icon name={a.icon} size={20} /> {a.label}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why {
+    background:
+      radial-gradient(100% 60% at 0% 0%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 55%),
+      var(--color-primary);
+    color: var(--color-cream);
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+  .why-head { max-width: 42rem; }
+  .why-head h2 { color: #fff; font-size: var(--text-3xl); margin-top: 0.7rem; }
+  .why-intro { margin-top: 1rem; color: color-mix(in srgb, var(--color-cream) 78%, transparent); font-size: var(--text-lg); }
+
+  .why-s {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .why-card {
+    background: color-mix(in srgb, #fff 5%, transparent);
+    border: 1px solid color-mix(in srgb, #fff 12%, transparent);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease-out-soft);
+  }
+  .why-card:hover {
+    background: color-mix(in srgb, #fff 9%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+    transform: translateY(-4px);
+  }
+  .why-letter {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem;
+    border-radius: var(--radius-md);
+    background: var(--color-accent);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 1.5rem;
+  }
+  .why-card h3 { color: #fff; margin-top: 1rem; font-size: 1.3rem; }
+  .why-card p { margin-top: 0.5rem; color: color-mix(in srgb, var(--color-cream) 72%, transparent); font-size: 0.95rem; }
+
+  .why-adv {
+    margin-top: 2rem;
+    background: color-mix(in srgb, var(--color-primary-dark) 60%, #000 5%);
+    border: 1px solid color-mix(in srgb, #fff 10%, transparent);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .why-adv-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem; color: var(--color-accent-soft);
+    margin-bottom: 1.25rem;
+  }
+  .why-adv-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.25rem;
+  }
+  .why-adv-list li {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.92rem;
+    color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+  }
+  .why-adv-list svg { color: var(--color-accent); flex: none; }
+
+  @media (min-width: 768px) {
+    .why-s { grid-template-columns: repeat(4, 1fr); }
+    .why-adv-list { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .why-adv-list { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

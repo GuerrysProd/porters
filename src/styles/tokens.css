@@ -1,0 +1,83 @@
+/* =============================================================
+   THE PORTERS — Design tokens
+   Dérivés de la charte réelle extraite du site live (cf. /docs/audit.md).
+   Tailwind v4 : ces tokens génèrent aussi les utilitaires (bg-primary…).
+   ============================================================= */
+
+@theme {
+  /* ---- Couleurs de marque (valeurs hex exactes du kit Elementor) ---- */
+  --color-primary: #243744;        /* navy/ardoise — encre de marque, titres, logo */
+  --color-primary-dark: #1a2a34;   /* dérivé : surfaces nuit, profondeur */
+  --color-primary-soft: #34505f;   /* dérivé : navy adouci */
+  --color-accent: #c49c4a;         /* OR signature — CTA, filets, focus */
+  --color-accent-dark: #a8843a;    /* hover or */
+  --color-accent-soft: #e3c98e;    /* or clair — sur fond nuit */
+  --color-secondary: #f1f5f8;      /* surface claire bleutée */
+  --color-cream: #fbf8f2;          /* surface chaude premium (pair avec l'or) */
+
+  /* ---- Neutres froids dérivés du navy (50 → 900) ---- */
+  --color-neutral-50: #f6f8fa;
+  --color-neutral-100: #ecf0f3;
+  --color-neutral-200: #d9e0e6;
+  --color-neutral-300: #b9c5ce;
+  --color-neutral-400: #8b9aa6;
+  --color-neutral-500: #647582;
+  --color-neutral-600: #4a5b67;
+  --color-neutral-700: #3a4a55;    /* corps de texte (AAA sur blanc) */
+  --color-neutral-800: #2a3842;
+  --color-neutral-900: #243744;    /* = primary */
+
+  /* ---- Sémantique ---- */
+  --color-body: #3a4a55;           /* texte courant */
+  --color-muted: #5f5f5f;          /* texte secondaire (AA) */
+  --color-line: #e2e8ee;           /* séparateurs */
+
+  /* ---- Typographies (self-hosted, RGPD-safe) ---- */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Quattrocento Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* ---- Échelle typographique modulaire (ratio ~1.25, fluide) ---- */
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1.0625rem;          /* ~17px corps mobile lisible */
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.4rem, 1.1rem + 1.2vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.4rem);
+  --text-3xl: clamp(2.2rem, 1.6rem + 3vw, 3.4rem);
+  --text-4xl: clamp(2.8rem, 1.9rem + 4.5vw, 4.75rem);
+
+  /* ---- Rayons ---- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.25rem;
+
+  /* ---- Ombres douces (teintées navy, jamais noir pur) ---- */
+  --shadow-xs: 0 1px 2px rgba(36, 55, 68, 0.06);
+  --shadow-sm: 0 2px 8px rgba(36, 55, 68, 0.08);
+  --shadow-md: 0 10px 30px -12px rgba(36, 55, 68, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(36, 55, 68, 0.28);
+  --shadow-gold: 0 16px 40px -16px rgba(196, 156, 74, 0.5);
+
+  /* ---- Transitions ---- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---- Animations (apparitions au scroll, compteurs, etc.) ---- */
+  --animate-fade-up: fade-up 0.7s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.6s ease both;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}

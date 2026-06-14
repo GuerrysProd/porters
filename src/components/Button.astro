@@ -1,0 +1,102 @@
+---
+import Icon from "./Icon.astro";
+/**
+ * Bouton / CTA. Rend <a> si href, sinon <button>.
+ * variant: primary (or) | secondary (contour navy) | ghost | white (sur fond nuit)
+ */
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "ghost" | "white";
+  size?: "md" | "lg";
+  icon?: string;
+  iconLeft?: string;
+  class?: string;
+  type?: "button" | "submit";
+  [key: string]: any;
+}
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  icon,
+  iconLeft,
+  class: className = "",
+  type = "button",
+  ...rest
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+const cls = `pt-btn ${variant} ${size} ${className}`;
+---
+<Tag
+  class={cls}
+  href={href}
+  type={href ? undefined : type}
+  {...rest}
+>
+  {iconLeft && <Icon name={iconLeft} size={20} class="pt-btn-ic" />}
+  <span><slot /></span>
+  {icon && <Icon name={icon} size={20} class="pt-btn-ic" />}
+</Tag>
+
+<style>
+  .pt-btn {
+    --_bg: var(--color-accent);
+    --_fg: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.25s var(--ease-out-soft),
+      box-shadow 0.25s var(--ease-out-soft),
+      background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pt-btn.md { padding: 0.85rem 1.4rem; font-size: 1rem; }
+  .pt-btn.lg { padding: 1.05rem 1.9rem; font-size: 1.05rem; }
+  .pt-btn-ic { flex: none; transition: transform 0.25s var(--ease-out-soft); }
+  .pt-btn:hover { transform: translateY(-2px); }
+  .pt-btn:active { transform: translateY(0); }
+  .pt-btn:hover .pt-btn-ic { transform: translateX(3px); }
+
+  /* Primaire : or plein */
+  .pt-btn.primary {
+    background: var(--color-accent);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-gold);
+  }
+  .pt-btn.primary:hover { background: var(--color-accent-dark); }
+
+  /* Secondaire : contour navy */
+  .pt-btn.secondary {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+  .pt-btn.secondary:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  /* Ghost */
+  .pt-btn.ghost {
+    background: transparent;
+    color: var(--color-primary);
+  }
+  .pt-btn.ghost:hover { background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
+
+  /* Blanc : pour les fonds nuit */
+  .pt-btn.white {
+    background: #fff;
+    color: var(--color-primary);
+  }
+  .pt-btn.white:hover { background: var(--color-cream); }
+</style>

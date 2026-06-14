@@ -1,0 +1,63 @@
+---
+/**
+ * Bannière cookies respectueuse (CNIL) : refuser est aussi simple qu'accepter.
+ * Aucun traceur n'est posé tant que l'utilisateur n'a pas consenti.
+ */
+---
+<div class="pt-cookie" data-cookie hidden role="dialog" aria-label="Gestion des cookies" aria-modal="false">
+  <div class="pt-cookie-inner">
+    <p>
+      Nous utilisons des cookies de mesure d'audience anonymisés pour améliorer le site.
+      Vous pouvez les accepter ou les refuser — votre choix n'affecte pas votre navigation.
+    </p>
+    <div class="pt-cookie-actions">
+      <button data-cookie-refuse class="pt-cookie-btn ghost">Refuser</button>
+      <button data-cookie-accept class="pt-cookie-btn solid">Accepter</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pt-cookie {
+    position: fixed;
+    left: 1rem; right: 1rem; bottom: 1rem;
+    z-index: 120;
+    max-width: 34rem;
+    margin-inline: auto;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 1.1rem 1.25rem;
+    animation: fade-up 0.4s var(--ease-out-soft) both;
+  }
+  .pt-cookie p { font-size: 0.9rem; color: var(--color-neutral-700); }
+  .pt-cookie-actions { display: flex; gap: 0.7rem; margin-top: 0.9rem; justify-content: flex-end; }
+  .pt-cookie-btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .pt-cookie-btn.ghost { background: transparent; color: var(--color-neutral-600); border-color: var(--color-line); }
+  .pt-cookie-btn.ghost:hover { border-color: var(--color-neutral-400); }
+  .pt-cookie-btn.solid { background: var(--color-primary); color: #fff; }
+  .pt-cookie-btn.solid:hover { background: var(--color-primary-dark); }
+</style>
+
+<script>
+  const KEY = "pt-cookie-consent";
+  const el = document.querySelector<HTMLElement>("[data-cookie]");
+  if (el && !localStorage.getItem(KEY)) {
+    el.hidden = false;
+  }
+  const decide = (value: "accepted" | "refused") => {
+    localStorage.setItem(KEY, value);
+    if (el) el.hidden = true;
+    // Les traceurs ne seraient initialisés ici qu'en cas d'acceptation.
+  };
+  document.querySelector("[data-cookie-accept]")?.addEventListener("click", () => decide("accepted"));
+  document.querySelector("[data-cookie-refuse]")?.addEventListener("click", () => decide("refused"));
+</script>

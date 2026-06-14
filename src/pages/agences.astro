@@ -1,0 +1,124 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Button from "../components/Button.astro";
+import { agencies, company, A_VALIDER } from "../data/site";
+
+// Données structurées : uniquement les agences réellement confirmées
+const localBusinessLd = agencies
+  .filter((a) => a.confirmed)
+  .map((a) => ({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: `${company.name} ${a.city}`,
+    parentOrganization: company.name,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: a.address,
+      postalCode: a.zip,
+      addressLocality: a.city,
+      addressCountry: "FR",
+    },
+    geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lng },
+  }));
+---
+<Layout
+  title="Nos agences de portage salarial en France — The PORTERS"
+  description="Retrouvez les agences The PORTERS près de chez vous. Un accompagnement humain, partout en France."
+  jsonLd={localBusinessLd}
+>
+  <PageHero
+    eyebrow="Nos agences"
+    title="Un accompagnement humain, près de chez vous."
+    lead="The PORTERS, c'est une plateforme 100 % en ligne et des équipes ancrées dans les territoires. Trouvez votre agence."
+    crumbs={[{ label: "Nos agences" }]}
+  />
+
+  <section class="ag">
+    <div class="shell">
+      <div class="ag-grid">
+        {agencies.map((a, i) => (
+          <article class={`ag-card ${a.confirmed ? "" : "todo"}`} id={`agence-${a.city.toLowerCase().split(" ")[0]}`} data-reveal style={`--reveal-delay:${i * 70}ms`}>
+            <span class="ag-pin"><Icon name="pin" size={22} /></span>
+            <h2>{a.city}</h2>
+            <p class="ag-region">{a.region}</p>
+            {a.confirmed ? (
+              <address>
+                {a.address}<br />{a.zip} {a.city}
+              </address>
+            ) : (
+              <p class="ag-todo-note"><strong>{A_VALIDER}</strong><br />Agence à confirmer.</p>
+            )}
+            {a.confirmed && (
+              <a
+                class="ag-map-link"
+                href={`https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lng}#map=15/${a.lat}/${a.lng}`}
+                target="_blank" rel="noopener noreferrer"
+              >
+                Voir sur la carte <Icon name="arrow-up-right" size={16} />
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <p class="ag-disclaimer">
+        Le site actuel documente précisément 3 agences (Paris, Lyon, Montpellier).
+        Les autres implantations sont indiquées <strong>{A_VALIDER}</strong> : à confirmer par The PORTERS avant publication.
+      </p>
+
+      <div class="ag-cta" data-reveal>
+        <div>
+          <h2>Vous ne trouvez pas votre ville ?</h2>
+          <p>Notre accompagnement est 100 % en ligne : où que vous soyez, un chargé d'affaires vous suit.</p>
+        </div>
+        <Button href="/contact/" variant="primary" iconLeft="calendar">Être recontacté</Button>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .ag { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    .ag-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+    .ag-card {
+      position: relative;
+      background: #fff; border: 1px solid var(--color-line);
+      border-radius: var(--radius-xl); padding: 1.75rem;
+      transition: transform 0.3s var(--ease-out-soft), box-shadow 0.3s;
+    }
+    .ag-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .ag-card.todo { border-style: dashed; background: color-mix(in srgb, var(--color-secondary) 50%, #fff); }
+    .ag-pin {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+      color: var(--color-accent-dark); margin-bottom: 1rem;
+    }
+    .ag-card h2 { font-size: 1.5rem; }
+    .ag-region { color: var(--color-neutral-500); font-size: 0.9rem; margin-top: 0.2rem; }
+    .ag-card address { font-style: normal; margin-top: 1rem; color: var(--color-neutral-700); line-height: 1.6; }
+    .ag-todo-note { margin-top: 1rem; color: var(--color-neutral-500); }
+    .ag-todo-note strong { color: var(--color-accent-dark); }
+    .ag-map-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 1.25rem; font-weight: 700; color: var(--color-accent-dark); }
+    .ag-map-link:hover { text-decoration: underline; }
+
+    .ag-disclaimer { margin-top: 2rem; font-size: 0.85rem; color: var(--color-neutral-500); max-width: 50rem; }
+    .ag-disclaimer strong { color: var(--color-accent-dark); }
+
+    .ag-cta {
+      margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+      align-items: flex-start; justify-content: space-between;
+      background: var(--color-primary); color: var(--color-cream);
+      border-radius: var(--radius-2xl); padding: clamp(1.75rem, 4vw, 2.75rem);
+    }
+    .ag-cta h2 { color: #fff; font-size: var(--text-xl); }
+    .ag-cta p { margin-top: 0.5rem; color: color-mix(in srgb, var(--color-cream) 78%, transparent); }
+
+    @media (min-width: 640px) { .ag-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) {
+      .ag-grid { grid-template-columns: repeat(3, 1fr); }
+      .ag-cta { flex-direction: row; align-items: center; }
+    }
+  </style>
+</Layout>
